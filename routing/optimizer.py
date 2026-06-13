@@ -94,7 +94,7 @@ def optimize_fuel_route(route_metadata, max_range=500, mpg=10):
 
     accumulated_distance = 0.0
     distance_since_last_refuel = 0.0
-    refuel_threshold = 400.0
+    refuel_threshold = 500.0
     
     # Precise timeline of cumulative miles driving from NY to LA via the I-80 corridor
     def get_state_by_mile_milestone(mile):
