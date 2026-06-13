@@ -18,7 +18,7 @@ class FuelRouteCalculatorView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # 1. Fetch route coordinates and metadata in one single external API call
+        # Fetch route coordinates and metadata from Calls OSRM API
         route_metadata = get_route_and_metadata(start, finish)
         
         if not route_metadata:
@@ -27,10 +27,10 @@ class FuelRouteCalculatorView(APIView):
                 status=status.HTTP_422_UNPROCESSABLE_ENTITY
             )
 
-        # 2. Run our local calculation engine to determine optimal stops and costs
+        # Run our local calculation engine to determine optimal stops and costs
         fuel_stops, total_money_spent = optimize_fuel_route(route_metadata)
 
-        # 3. Formulate the response payload mapping directly to your specifications
+        # Formulate the response payload mapping directly to your specifications
         response_data = {
             "total_distance_miles": round(route_metadata["total_distance"], 2),
             "total_money_spent": total_money_spent,

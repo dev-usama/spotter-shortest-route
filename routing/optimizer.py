@@ -37,7 +37,7 @@ def perpendicular_distance(pt, line_start, line_end):
     return abs((x2 - x1)*(y1 - y) - (x1 - x)*(y2 - y1)) / denom
 
 def simplify_points(points, epsilon=0.005):
-    """Simplifies route path coordinates using Douglas-Peucker algorithm."""
+    """Simplifies route path coordinates using Douglas-Peucker algorithm by reducing coordinates."""
     if len(points) < 3:
         return points
     dmax, index, end = 0, 0, len(points) - 1
@@ -66,8 +66,10 @@ def get_route_and_metadata(start_str, finish_str):
             data = response.json()
             if data.get("routes"):
                 route = data["routes"][0]
+                # Convert distance from meters to miles
                 distance_miles = route["distance"] * 0.000621371
                 
+                # Change order of latitude and longitude to [latitude, longitude]
                 raw_points = [[pt[1], pt[0]] for pt in route["geometry"]["coordinates"]]
                 simplified_points = simplify_points(raw_points, epsilon=0.005)
                 
@@ -89,6 +91,8 @@ def optimize_fuel_route(route_metadata, max_range=500, mpg=10):
     total_distance = route_metadata["total_distance"]
     
     stops = []
+    
+    # If distance is less than 500 miles
     if total_distance <= max_range:
         return stops, 0.0
 
